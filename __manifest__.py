@@ -1,34 +1,20 @@
 # -*- coding: utf-8 -*-
 {
     'name': "autoescuela",
-
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
-
+    'summary': "Gestión de autoescuelas, profesores, alumnos y exámenes",
     'description': """
-Long description of module's purpose
+Aplicación para gestionar autoescuelas: profesores, alumnos y exámenes.
     """,
-
-    'author': "My Company",
-    'website': "https://www.yourcompany.com",
-
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
-    # for the full list
-    'category': 'Uncategorized',
+    'author': "Alfonso y Noelia",
+    'website': "https://github.com/USUARIO_ALFONSO/autoescuela",
+    'category': 'Education',
     'version': '0.1',
-
-    # any module necessary for this one to work correctly
+    'license': 'LGPL-3',
+    # módulos de los que depende
     'depends': ['base'],
-
-    # always loaded
+    # archivos que se cargan (se irán añadiendo)
     'data': [
-        # 'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
     ],
-    # only loaded in demonstration mode
-    'demo': [
-        'demo/demo.xml',
-    ],
+    'application': True,
+    'installable': True,
 }
-
