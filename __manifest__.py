@@ -13,9 +13,10 @@ Aplicación para gestionar autoescuelas: profesores, alumnos y exámenes.
     # módulos de los que depende
     'depends': ['base'],
     # archivos que se cargan (se irán añadiendo)
-    'data': [
-    'security/autoescuela_security.xml',
-    'security/ir.model.access.csv',
+        'data': [
+        'security/autoescuela_security.xml',
+        'security/ir.model.access.csv',
+        'views/autoescuela_menus.xml',
     ],
     'application': True,
     'installable': True,
