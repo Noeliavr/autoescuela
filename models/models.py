@@ -78,3 +78,17 @@ class Examen(models.Model):
                               "A = Motocicletas y triciclos de motor, "
                               "B = Automóviles (MMA hasta 3.500 kg)")
     aprobado = fields.Boolean(string='Aprobado')
+
+        # texto que se muestra en el título y en el calendario
+    @api.depends('name', 'carnet')
+    def _compute_display_name(self):
+        for examen in self:
+            examen.display_name = f"Código Examen: {examen.name} - Carnet: {examen.carnet}"
+
+    # genera el código del examen con la secuencia
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('name', _('Autogenerado')) == _('Autogenerado'):
+                vals['name'] = self.env['ir.sequence'].next_by_code('autoescuela.examen')
+        return super().create(vals_list)

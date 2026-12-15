@@ -22,7 +22,9 @@
     <record id="examen_action" model="ir.actions.act_window">
         <field name="name">Exámenes</field>
         <field name="res_model">autoescuela.examen</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,form,calendar</field>
+        <!-- filtro Carnet activado por defecto -->
+        <field name="context">{'search_default_group_carnet': 1}</field>
     </record>
 
     <!-- menú raíz con icono -->
