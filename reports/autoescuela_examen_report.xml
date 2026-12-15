@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report_examen" model="ir.actions.report">
+        <field name="name">Informe de los exámenes por alumno</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.report_examen</field>
+        <field name="report_file">autoescuela.report_examen</field>
+        <field name="print_report_name">'Informe de los exámenes por alumno'</field>
+        <field name="binding_model_id" ref="model_autoescuela_examen"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_examen">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="o.name"/>
+                        <p>Fecha: <span t-field="o.fecha"/></p>
+                        <p>Precio: <span t-field="o.precio"/></p>
+                        <p>Moneda: <span t-field="o.moneda_id"/></p>
+                        <p>Clases: <span t-field="o.clases"/></p>
+                        <p>Carnet: <span t-field="o.carnet"/></p>
+                        <p>Aprobado: <t t-if="o.aprobado">Sí</t><t t-else="">No</t></p>
+                        <p>Alumno: <span t-field="o.alumno_id"/></p>
+
+                        <h5>Autoescuelas</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th><th>Domicilio</th><th>Localidad</th>
+                                    <th>Provincia</th><th>Contacto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.autoescuela_ids" t-as="a">
+                                    <td><span t-field="a.name"/></td>
+                                    <td><span t-field="a.domicilio"/></td>
+                                    <td><span t-field="a.localidad"/></td>
+                                    <td><span t-field="a.provincia"/></td>
+                                    <td><span t-field="a.contacto"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
