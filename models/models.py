@@ -21,7 +21,12 @@ class Autoescuela(models.Model):
 class Profesor(models.Model):
     _name = 'autoescuela.profesor'
     _description = 'Permite definir las características de un profesor de autoescuela'
-
+        # no puede haber dos profesores con el mismo DNI
+    _sql_constraints = [
+        ('dni_unique', 'UNIQUE(dni)',
+         'Ya existe un profesor con ese DNI.'),
+    ]
+    
     name = fields.Char(string='Nombre del profesor', required=True)
     dni = fields.Char(string='DNI del profesor', required=True)
     coche = fields.Char(string='Coche del profesor')
@@ -46,6 +51,11 @@ class Profesor(models.Model):
 class Alumno(models.Model):
     _name = 'autoescuela.alumno'
     _description = 'Permite definir las características de un alumno'
+        # no puede haber dos alumnos con la misma matrícula
+    _sql_constraints = [
+        ('matricula_unique', 'UNIQUE(matricula)',
+         'Ya existe un alumno con ese número de matrícula.'),
+    ]
 
     name = fields.Char(string='Nombre del alumno', required=True)
     dni = fields.Char(string='DNI del alumno', required=True)
