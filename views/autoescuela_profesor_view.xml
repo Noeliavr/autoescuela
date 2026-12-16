@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="profesor_view_form" model="ir.ui.view">
+        <field name="name">autoescuela.profesor.form</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="arch" type="xml">
+            <form string="Profesor">
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="name"/>
+                            <field name="dni"/>
+                            <field name="coche"/>
+                            <field name="matricula"/>
+                            <field name="autoescuela_id"/>
+                            <field name="incorporacion"/>
+                            <field name="antiguedad"/>
+                        </group>
+                        <group>
+                            <field name="alumno_ids"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="profesor_view_tree" model="ir.ui.view">
+        <field name="name">autoescuela.profesor.tree</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="arch" type="xml">
+            <tree string="Profesores">
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="coche"/>
+                <field name="matricula"/>
+                <field name="autoescuela_id"/>
+                <field name="incorporacion"/>
+                <field name="antiguedad"/>
+                <field name="alumno_ids"/>
+            </tree>
+        </field>
+    </record>
+</odoo>
