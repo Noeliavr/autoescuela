@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- acciones: qué se abre al pulsar cada menú -->
+    <record id="autoescuela_action" model="ir.actions.act_window">
+        <field name="name">Autoescuelas</field>
+        <field name="res_model">autoescuela.autoescuela</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="profesor_action" model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">autoescuela.profesor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="alumno_action" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">autoescuela.alumno</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="examen_action" model="ir.actions.act_window">
+        <field name="name">Exámenes</field>
+        <field name="res_model">autoescuela.examen</field>
+        <field name="view_mode">tree,form,calendar</field>
+        <!-- filtro Carnet activado por defecto -->
+        <field name="context">{'search_default_group_carnet': 1}</field>
+    </record>
+
+    <!-- menú raíz con icono -->
+    <menuitem id="menu_autoescuela_root"
+              name="Autoescuela"
+              web_icon="autoescuela,static/description/icon.png"
+              groups="group_autoescuela_gestor"
+              sequence="10"/>
+
+    <!-- submenús -->
+    <menuitem id="menu_autoescuela_autoescuelas" name="Autoescuelas"
+              parent="menu_autoescuela_root" action="autoescuela_action" sequence="1"/>
+    <menuitem id="menu_autoescuela_profesores" name="Profesores"
+              parent="menu_autoescuela_root" action="profesor_action" sequence="2"/>
+    <menuitem id="menu_autoescuela_alumnos" name="Alumnos"
+              parent="menu_autoescuela_root" action="alumno_action" sequence="3"/>
+    <menuitem id="menu_autoescuela_examenes" name="Exámenes por Alumno"
+              parent="menu_autoescuela_root" action="examen_action" sequence="4"/>
+</odoo>
